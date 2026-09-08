@@ -8,6 +8,12 @@ public class EfectoMaquinaEscribir : MonoBehaviour
     public TMP_Text textoPro;
     public float velocidadLetras = 0.03f; //que tan rapido aparece cada letra
 
+    [Header("Configuracion del sonido")]
+    public AudioSource fuenteDeAudio;
+    public AudioClip sonidoTecla;
+
+
+
     private void OnEnable()
     {
         //onenable se asegura que el efecto se reprofuzca cada que la camara detecta la tarjeta y encienda el modelo
@@ -30,6 +36,15 @@ public class EfectoMaquinaEscribir : MonoBehaviour
         for (int i = 0; i <= totalLetras; i++)
         {
             textoPro.maxVisibleCharacters = i;
+            if (fuenteDeAudio != null && sonidoTecla != null && i > 0)
+            {
+                char letraActual = textoPro.textInfo.characterInfo[i - 1].character;
+                if (letraActual != ' ')
+                {
+                    fuenteDeAudio.PlayOneShot(sonidoTecla);
+                }
+
+            }
             yield return new WaitForSeconds(velocidadLetras); //pausa entre letras
         }
     }
