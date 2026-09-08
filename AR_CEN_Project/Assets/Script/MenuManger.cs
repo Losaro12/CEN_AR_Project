@@ -8,7 +8,7 @@ public class MenuManager : MonoBehaviour
 {
     [Header("Nombres de escenas (deben coincidir con Build Settings)")]
     [SerializeField] private string escenaGaleria3D = "Galeria3D";
-    [SerializeField] private string escenaEscaner = "SampleScene"; // tu escena AR actual
+    [SerializeField] private string escenaEscaner = "SampleScene"; 
 
     [Header("Paneles superpuestos")]
     [SerializeField] private GameObject panelAjustes;
@@ -16,7 +16,7 @@ public class MenuManager : MonoBehaviour
 
     [Header("Controles de Ajustes")]
     [SerializeField] private Slider sliderVolumen;
-    [SerializeField] private TMP_Dropdown dropdownTamanoFuente; // Pequeño / Mediano / Grande
+    [SerializeField] private TMP_Dropdown dropdownTamanoFuente; 
 
     [Header("Referencia opcional al texto que cambia de tamaño (ej: subtítulos o textos de ficha)")]
     [SerializeField] private TMP_Text[] textosEscalables;
@@ -26,7 +26,7 @@ public class MenuManager : MonoBehaviour
 
     private void Start()
     {
-        // Asegura que los paneles emergentes empiecen cerrados
+        
         if (panelAjustes != null) panelAjustes.SetActive(false);
         if (panelInfo != null) panelInfo.SetActive(false);
 
