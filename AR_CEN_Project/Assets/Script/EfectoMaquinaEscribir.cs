@@ -6,7 +6,7 @@ public class EfectoMaquinaEscribir : MonoBehaviour
 {
     [Header("Configuracion del texto")]
     public TMP_Text textoPro;
-    public float velocidadLetras = 0.03f; //que tan rapido aparece cada letra
+    public float velocidadLetras = 0.05f; //que tan rapido aparece cada letra
 
     [Header("Configuracion del sonido")]
     public AudioSource fuenteDeAudio;
@@ -14,38 +14,41 @@ public class EfectoMaquinaEscribir : MonoBehaviour
 
 
 
-    private void OnEnable()
+    public void IniciarEfecto()
     {
-        //onenable se asegura que el efecto se reprofuzca cada que la camara detecta la tarjeta y encienda el modelo
-        if(textoPro != null)
+        if (textoPro != null)
         {
+            StopAllCoroutines();
+            textoPro.maxVisibleCharacters = 0;
             StartCoroutine(MostrarTextoAnimado());
         }
     }
 
+    public void DetenerEfecto()
+    {
+        StopAllCoroutines();
+        if (textoPro != null) textoPro.maxVisibleCharacters = 0;
+    }
+
     IEnumerator MostrarTextoAnimado()
     {
-        // se fuerza a unity a procesar el texto antes de animarlo
+        yield return new WaitForSeconds(0.1f);
         textoPro.ForceMeshUpdate();
         int totalLetras = textoPro.textInfo.characterCount;
 
-        //se esconde las letras al inicio
-        textoPro.maxVisibleCharacters = 0;
-
-        //se hacen visible una letra a la vez
         for (int i = 0; i <= totalLetras; i++)
         {
             textoPro.maxVisibleCharacters = i;
-            if (fuenteDeAudio != null && sonidoTecla != null && i > 0)
+            if (fuenteDeAudio != null && sonidoTecla != null && i > 0 && i <= totalLetras)
             {
                 char letraActual = textoPro.textInfo.characterInfo[i - 1].character;
-                if (letraActual != ' ')
+                if (letraActual != ' ' && letraActual != '\n')
                 {
+                    fuenteDeAudio.pitch = Random.Range(0.95f, 1.05f);
                     fuenteDeAudio.PlayOneShot(sonidoTecla);
                 }
-
             }
-            yield return new WaitForSeconds(velocidadLetras); //pausa entre letras
+            yield return new WaitForSeconds(velocidadLetras);
         }
     }
 }
