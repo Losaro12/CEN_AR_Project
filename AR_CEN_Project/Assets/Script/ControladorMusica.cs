@@ -13,27 +13,26 @@ public class ControladorMusica : MonoBehaviour
     {
         if (instance == null)
         {
-            // evita a que se duplique
+            
             instance = this;
-            DontDestroyOnLoad(gameObject);  //hace que el objeto sobreviva al cambio de escena
+            DontDestroyOnLoad(gameObject);  
 
             fuenteMusica = GetComponent<AudioSource>();
             CargarPreferencias();
         }
         else
         {
-            Destroy(gameObject); //destruye el duplicado
+            Destroy(gameObject); 
         }
     }
 
-    /// <summary>Conectar al Slider de música, evento On Value Changed (Single).</summary>
     public void SetVolumen(float valor)
     {
         fuenteMusica.volume = valor;
         GuardarPreferencias();
     }
 
-    /// <summary>Conectar al Toggle "Silenciar música", evento On Value Changed (Boolean).</summary>
+    
     public void SetMute(bool silenciar)
     {
         fuenteMusica.mute = silenciar;
@@ -56,10 +55,7 @@ public class ControladorMusica : MonoBehaviour
             fuenteMusica.mute = PlayerPrefs.GetInt(PREF_SILENCIADA) == 1;
     }
 
-    /// <summary>
-    /// Útil para que el Slider/Toggle del panel de Ajustes muestren el valor
-    /// guardado al abrirse. Ejemplo: sliderMusica.value = ControladorMusica.Instancia.VolumenActual;
-    /// </summary>
+    
     public static ControladorMusica Instancia => instance;
     public float VolumenActual => fuenteMusica != null ? fuenteMusica.volume : 0f;
     public bool EstaSilenciada => fuenteMusica != null && fuenteMusica.mute;
