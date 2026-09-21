@@ -3,7 +3,7 @@ using UnityEngine;
 public class RotacionTactil : MonoBehaviour
 {
     [Header("Sensibilidad del tactil")]
-    public float sensibilidad = 0.5f;
+    public float sensibilidad = 0.05f;
 
     void Update()
     {
