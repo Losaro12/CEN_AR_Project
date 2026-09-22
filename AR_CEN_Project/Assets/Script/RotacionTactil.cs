@@ -5,6 +5,13 @@ public class RotacionTactil : MonoBehaviour
     [Header("Sensibilidad del tactil")]
     public float sensibilidad = 0.05f;
 
+    private Quaternion rotacionInicial;
+
+    void Start()
+    {
+        rotacionInicial = transform.localRotation; //empieza la app y esto recuerda la rotacion exacta
+    }
+
     void Update()
     {
         float giroHorizontal = 0f;
@@ -36,5 +43,10 @@ public class RotacionTactil : MonoBehaviour
             // Rotación vertical
             transform.Rotate(Vector3.right, giroVertical, Space.Self);
         }
+    }
+
+    public void RestaurarRotacion()
+    {
+        transform.localRotation = rotacionInicial;
     }
 }
