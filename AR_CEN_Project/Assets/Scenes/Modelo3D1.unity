@@ -393,12 +393,12 @@ MonoBehaviour:
     duracionSegundos: 3
   - frase: Impulsado por la Fuerza Aerea de Chile con el objetivo estrategico de
       convertir el espacio exterior en un recurso clave para el desarrollo nacional
-    duracionSegundos: 8
+    duracionSegundos: 6
   - frase: mediante la observacion terrestre y la teledeteccion.
     duracionSegundos: 3
   - frase: FASAT - Bravo fue el primer satelite artificial chileno en lograr orbitar
       con exito la tierra
-    duracionSegundos: 5.5
+    duracionSegundos: 5
   - frase: fue operado por la Fuerza Aerea de Chile en colaboracion con la empresa
       britanica Surrey Satellite Technology con fines de investigacion cientifica
     duracionSegundos: 7.5
