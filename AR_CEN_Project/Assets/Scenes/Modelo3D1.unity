@@ -2887,14 +2887,14 @@ MonoBehaviour:
   PreviewVisible: 1
   RuntimeOcclusion: 0
   RuntimeCollider: 0
-  mTrackableName: bravo
+  mTrackableName: Fasat-bravo
   mInitializedInEditor: 1
   mDataSetPath: 
-  mAspectRatio: 2.0830188
+  mAspectRatio: 1.3367347
   mImageTargetType: 3
-  mWidth: 0.0960145
+  mWidth: 0.14961833
   mHeight: 0.2
-  mRuntimeTexture: {fileID: 2800000, guid: 96adea8c6426ea7418a8863ae969d62e, type: 3}
+  mRuntimeTexture: {fileID: 2800000, guid: 2784b31387edcb94cb1a3d08e9723fa4, type: 3}
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 0
@@ -3040,7 +3040,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mObserverBehaviour: {fileID: 2055609685}
   mHiddenRoot: {fileID: 0}
-  mTargetName: bravo
+  mTargetName: Fasat-bravo
   mDatasetName: 
   mCastedBehaviour: {fileID: 2055609685}
   mMeshFilter: {fileID: 0}
