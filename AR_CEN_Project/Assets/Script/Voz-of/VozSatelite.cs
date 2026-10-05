@@ -6,6 +6,27 @@ public class VozSatelite : MonoBehaviour
     [SerializeField] private bool reiniciarAlReencontrar = false;
 
     private bool yaInicio = false;
+    private bool estabaReproduciendo = false;
+
+    private void Update()
+    {
+        // Aplica el volumen de voz configurado en Ajustes en tiempo real,
+        // así si lo cambian mientras está hablando, se nota al instante.
+        if (ControladorVoz.Instancia != null && voz != null)
+            voz.volume = ControladorVoz.Instancia.VolumenVoz;
+
+        // Detecta cuándo la voz empieza/termina para avisarle a la música
+        // que se agache o vuelva a su volumen normal.
+        bool reproduciendoAhora = voz != null && voz.isPlaying;
+
+        if (reproduciendoAhora != estabaReproduciendo)
+        {
+            estabaReproduciendo = reproduciendoAhora;
+
+            if (ControladorMusica.Instancia != null)
+                ControladorMusica.Instancia.SetDucking(reproduciendoAhora);
+        }
+    }
 
     public void OnTargetEncontrado()
     {
@@ -16,17 +37,17 @@ public class VozSatelite : MonoBehaviour
         }
         else if (yaInicio)
         {
-            voz.UnPause();   // continúa donde quedó
+            voz.UnPause();
         }
         else
         {
-            voz.Play();      // primera vez que se escanea
+            voz.Play();
             yaInicio = true;
         }
     }
 
     public void OnTargetPerdido()
     {
-        voz.Pause();         // si pierde la tarjeta, se pausa
+        voz.Pause();
     }
 }
