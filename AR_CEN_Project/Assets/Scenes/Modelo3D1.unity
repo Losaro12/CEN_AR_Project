@@ -775,9 +775,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2094833489}
-        m_TargetAssemblyTypeName: RotacionTactil, Assembly-CSharp
-        m_MethodName: RestaurarRotacion
+      - m_Target: {fileID: 495547222}
+        m_TargetAssemblyTypeName: RestaurarManager, Assembly-CSharp
+        m_MethodName: OnRestaurarClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1263,6 +1263,50 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1e438bc59b329de458f07944248987e9, type: 3}
   m_PrefabInstance: {fileID: 436005283}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &495547221
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 495547223}
+  - component: {fileID: 495547222}
+  m_Layer: 0
+  m_Name: RestaurarManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &495547222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 495547221}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1229a884a3f093347be5346a60d01b5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &495547223
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 495547221}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 306.53796, y: 443.4474, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &567035426
 GameObject:
   m_ObjectHideFlags: 0
@@ -1415,6 +1459,7 @@ GameObject:
   - component: {fileID: 589940008}
   - component: {fileID: 589940007}
   - component: {fileID: 589940009}
+  - component: {fileID: 589940010}
   m_Layer: 0
   m_Name: Fasat-Charlie
   m_TagString: Untagged
@@ -1663,6 +1708,19 @@ MonoBehaviour:
   mCastedBehaviour: {fileID: 589940004}
   mMeshFilter: {fileID: 0}
   mMeshRenderer: {fileID: 0}
+--- !u!114 &589940010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 589940001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc792cebc77b046449d09782cbc19f4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  modelo: {fileID: 1272818967}
 --- !u!1 &782378708
 GameObject:
   m_ObjectHideFlags: 0
@@ -2797,6 +2855,7 @@ GameObject:
   - component: {fileID: 2055609688}
   - component: {fileID: 2055609687}
   - component: {fileID: 2055609689}
+  - component: {fileID: 2055609690}
   m_Layer: 0
   m_Name: Fasat-Bravo
   m_TagString: Untagged
@@ -2848,6 +2907,18 @@ MonoBehaviour:
       - m_Target: {fileID: 60849185}
         m_TargetAssemblyTypeName: ControlSubtitulos, Assembly-CSharp
         m_MethodName: IniciarSubtitulos
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2055609690}
+        m_TargetAssemblyTypeName: RestaurarSatelite, Assembly-CSharp
+        m_MethodName: OnTargetEncontrado
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3045,6 +3116,19 @@ MonoBehaviour:
   mCastedBehaviour: {fileID: 2055609685}
   mMeshFilter: {fileID: 0}
   mMeshRenderer: {fileID: 0}
+--- !u!114 &2055609690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2055609682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc792cebc77b046449d09782cbc19f4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  modelo: {fileID: 2055609682}
 --- !u!1 &2094833487
 GameObject:
   m_ObjectHideFlags: 0
@@ -3103,3 +3187,4 @@ SceneRoots:
   - {fileID: 1976522187}
   - {fileID: 2055609686}
   - {fileID: 589940005}
+  - {fileID: 495547223}

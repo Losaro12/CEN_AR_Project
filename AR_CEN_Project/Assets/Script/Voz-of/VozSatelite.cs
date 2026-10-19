@@ -50,4 +50,11 @@ public class VozSatelite : MonoBehaviour
     {
         voz.Pause();
     }
+
+    public void Detener()
+    {
+    voz.Stop();
+    yaInicio = false;
+    }
+
 }
