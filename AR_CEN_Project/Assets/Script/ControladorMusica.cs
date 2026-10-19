@@ -10,13 +10,13 @@ public class ControladorMusica : MonoBehaviour
 
     [Header("Ducking (bajar música cuando habla la voz)")]
     [Range(0f, 1f)]
-    [SerializeField] private float factorDucking = 0.35f;
-    [SerializeField] private float duracionTransicion = 0.4f; 
+    [SerializeField] private float factorDucking = 0.35f; // 35% del volumen normal mientras habla
+    [SerializeField] private float duracionTransicion = 0.4f; // segundos que tarda en bajar/subir
 
     private const string PREF_VOLUMEN = "cen_volumen_musica";
     private const string PREF_SILENCIADA = "cen_musica_silenciada";
 
-    private float volumenBase = 0.5f; 
+    private float volumenBase = 0.5f; // el volumen "real" que el usuario configuró
     private bool agachada = false;
     private Coroutine corrutinaTransicion;
 
@@ -36,6 +36,7 @@ public class ControladorMusica : MonoBehaviour
         }
     }
 
+    /// <summary>Conectar al Slider de música, evento On Value Changed (Single).</summary>
     public void SetVolumen(float valor)
     {
         volumenBase = valor;
@@ -43,17 +44,20 @@ public class ControladorMusica : MonoBehaviour
         GuardarPreferencias();
     }
 
-    
+    /// <summary>Conectar al Toggle "Silenciar música", evento On Value Changed (Boolean).</summary>
     public void SetMute(bool silenciar)
     {
         fuenteMusica.mute = silenciar;
         GuardarPreferencias();
     }
 
-    
+    /// <summary>
+    /// Llamar con true cuando empieza a hablar una voz, y con false cuando termina.
+    /// Lo normal es llamarlo desde VozSatelite, no conectarlo a un botón de UI.
+    /// </summary>
     public void SetDucking(bool activo)
     {
-        if (agachada == activo) return; 
+        if (agachada == activo) return; // ya está en ese estado, no repetir
         agachada = activo;
 
         if (corrutinaTransicion != null)
