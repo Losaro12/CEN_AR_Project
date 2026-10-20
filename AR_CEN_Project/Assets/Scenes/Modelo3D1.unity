@@ -1683,14 +1683,16 @@ MonoBehaviour:
   efectoAlAparecer: 1
   duracionEfecto: 1.5
   guion:
-  - frase: bla bla bal bla
-    duracionSegundos: 4
-  - frase: bla bla bal bla
-    duracionSegundos: 4
-  - frase: bla bla bal bla
-    duracionSegundos: 4
-  - frase: bla bla bal bla
-    duracionSegundos: 4
+  - frase: "Fruto del desarrollo iniciado por la fuerza aerea de Chile en los a\xF1os
+      90s,"
+    duracionSegundos: 5
+  - frase: Con el programa FaSAT,
+    duracionSegundos: 5
+  - frase: El FaSAT - Charlie representa la consolidacion de la teledeteccion nacional.
+    duracionSegundos: 5
+  - frase: Sentando el precedente directo para la actual constelacion Centro Espacial
+      Nacional.
+    duracionSegundos: 5
 --- !u!1 &782378708
 GameObject:
   m_ObjectHideFlags: 0
