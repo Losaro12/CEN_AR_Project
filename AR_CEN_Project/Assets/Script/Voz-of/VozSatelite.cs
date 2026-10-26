@@ -50,4 +50,17 @@ public class VozSatelite : MonoBehaviour
     {
         voz.Pause();
     }
+
+    
+    /// Detiene la voz y reinicia su estado, para que la próxima vez que se
+    /// escanee la tarjeta parta desde el principio. Lo usa el botón Restaurar.
+   
+    public void Detener()
+    {
+        voz.Stop();
+        yaInicio = false;
+    }
 }
+
+
+
