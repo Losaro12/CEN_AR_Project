@@ -18,7 +18,7 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private Slider sliderVolumen;
     [SerializeField] private TMP_Dropdown dropdownTamanoFuente; 
 
-    [Header("Referencia opcional al texto que cambia de tamaño (ej: subtítulos o textos de ficha)")]
+    [Header("Referencia opcional al texto que cambia de tamaï¿½o (ej: subtï¿½tulos o textos de ficha)")]
     [SerializeField] private TMP_Text[] textosEscalables;
 
     private const string PREF_VOLUMEN = "cen_volumen";
@@ -118,5 +118,18 @@ public class MenuManager : MonoBehaviour
         {
             dropdownTamanoFuente.value = PlayerPrefs.GetInt(PREF_FUENTE);
         }
-    }
 }
+    
+      public void OnSalirClick()
+    {
+        #if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+        #else
+        Application.Quit();
+        #endif
+    }
+    
+
+}    
+        
+
