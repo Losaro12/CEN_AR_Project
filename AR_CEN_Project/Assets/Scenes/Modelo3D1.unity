@@ -1584,8 +1584,8 @@ GameObject:
   - component: {fileID: 589940008}
   - component: {fileID: 589940007}
   - component: {fileID: 589940010}
-  - component: {fileID: 589940011}
   - component: {fileID: 589940012}
+  - component: {fileID: 589940013}
   m_Layer: 0
   m_Name: Fasat-Charlie
   m_TagString: Untagged
@@ -1661,6 +1661,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 60849185}
+        m_TargetAssemblyTypeName: ControlSubtitulos, Assembly-CSharp
+        m_MethodName: DetenerSubtitulos
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &589940004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1687,7 +1699,7 @@ MonoBehaviour:
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 0
-  mPreview: {fileID: 589940011}
+  mPreview: {fileID: 589940013}
 --- !u!4 &589940005
 Transform:
   m_ObjectHideFlags: 0
@@ -1717,7 +1729,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   voz: {fileID: 589940008}
+  reproducirAlEscanear: 0
   reiniciarAlReencontrar: 0
+  mostrarLogs: 1
 --- !u!82 &589940008
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1843,7 +1857,36 @@ MonoBehaviour:
   - frase: Sentando el precedente directo para la actual constelacion Centro Espacial
       Nacional.
     duracionSegundos: 5
---- !u!114 &589940011
+--- !u!114 &589940012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 589940001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60c1a8b34a6fa7847aba17b442aa9690, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  modelo: {fileID: 475712365}
+  alRestaurar:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 475712366}
+        m_TargetAssemblyTypeName: RotacionYSubtitulos, Assembly-CSharp
+        m_MethodName: ReiniciarEstado
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  mostrarLogs: 1
+--- !u!114 &589940013
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1862,19 +1905,6 @@ MonoBehaviour:
   mCastedBehaviour: {fileID: 589940004}
   mMeshFilter: {fileID: 0}
   mMeshRenderer: {fileID: 0}
---- !u!114 &589940012
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 589940001}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 60c1a8b34a6fa7847aba17b442aa9690, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  modelo: {fileID: 589940001}
 --- !u!1 &735465332
 GameObject:
   m_ObjectHideFlags: 0
@@ -1935,8 +1965,8 @@ GameObject:
   - component: {fileID: 769545778}
   - component: {fileID: 769545777}
   - component: {fileID: 769545776}
-  - component: {fileID: 769545775}
   - component: {fileID: 769545774}
+  - component: {fileID: 769545782}
   m_Layer: 0
   m_Name: SUCHAI-1
   m_TagString: Untagged
@@ -1956,26 +1986,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60c1a8b34a6fa7847aba17b442aa9690, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  modelo: {fileID: 769545773}
---- !u!114 &769545775
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 769545773}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 1778676317, guid: 8a9a760f95896c34689febc965510927, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  mObserverBehaviour: {fileID: 769545780}
-  mHiddenRoot: {fileID: 0}
-  mTargetName: afiche-1 foto alternativa
-  mDatasetName: 
-  mCastedBehaviour: {fileID: 769545780}
-  mMeshFilter: {fileID: 0}
-  mMeshRenderer: {fileID: 0}
+  modelo: {fileID: 1086719017}
+  alRestaurar:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1086719019}
+        m_TargetAssemblyTypeName: RotacionYSubtitulos, Assembly-CSharp
+        m_MethodName: ReiniciarEstado
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  mostrarLogs: 1
 --- !u!114 &769545776
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2018,7 +2045,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   voz: {fileID: 769545778}
+  reproducirAlEscanear: 0
   reiniciarAlReencontrar: 0
+  mostrarLogs: 1
 --- !u!82 &769545778
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2156,13 +2185,37 @@ MonoBehaviour:
     m_RotationOrder: 4
   OnTargetFound:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 769545774}
+        m_TargetAssemblyTypeName: RestaurarSatelite, Assembly-CSharp
+        m_MethodName: OnTargetEncontrado
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnTargetLost:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1086719019}
         m_TargetAssemblyTypeName: RotacionYSubtitulos, Assembly-CSharp
         m_MethodName: ReiniciarEstado
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 60849185}
+        m_TargetAssemblyTypeName: ControlSubtitulos, Assembly-CSharp
+        m_MethodName: DetenerSubtitulos
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2198,7 +2251,7 @@ MonoBehaviour:
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 0
-  mPreview: {fileID: 769545775}
+  mPreview: {fileID: 769545782}
 --- !u!4 &769545781
 Transform:
   m_ObjectHideFlags: 0
@@ -2215,6 +2268,25 @@ Transform:
   - {fileID: 735465333}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &769545782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 769545773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1778676317, guid: 8a9a760f95896c34689febc965510927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mObserverBehaviour: {fileID: 769545780}
+  mHiddenRoot: {fileID: 0}
+  mTargetName: afiche-1 foto alternativa
+  mDatasetName: 
+  mCastedBehaviour: {fileID: 769545780}
+  mMeshFilter: {fileID: 0}
+  mMeshRenderer: {fileID: 0}
 --- !u!1 &782378708
 GameObject:
   m_ObjectHideFlags: 0
@@ -2958,8 +3030,8 @@ GameObject:
   - component: {fileID: 1251578613}
   - component: {fileID: 1251578612}
   - component: {fileID: 1251578611}
-  - component: {fileID: 1251578610}
   - component: {fileID: 1251578609}
+  - component: {fileID: 1251578617}
   m_Layer: 0
   m_Name: Fasat-Delta
   m_TagString: Untagged
@@ -2979,26 +3051,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60c1a8b34a6fa7847aba17b442aa9690, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  modelo: {fileID: 1251578608}
---- !u!114 &1251578610
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1251578608}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 1778676317, guid: 8a9a760f95896c34689febc965510927, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  mObserverBehaviour: {fileID: 1251578615}
-  mHiddenRoot: {fileID: 0}
-  mTargetName: fasat-delta-1
-  mDatasetName: 
-  mCastedBehaviour: {fileID: 1251578615}
-  mMeshFilter: {fileID: 0}
-  mMeshRenderer: {fileID: 0}
+  modelo: {fileID: 143441715}
+  alRestaurar:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 143441717}
+        m_TargetAssemblyTypeName: RotacionYSubtitulos, Assembly-CSharp
+        m_MethodName: ReiniciarEstado
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  mostrarLogs: 1
 --- !u!114 &1251578611
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3042,7 +3111,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   voz: {fileID: 1251578613}
+  reproducirAlEscanear: 0
   reiniciarAlReencontrar: 0
+  mostrarLogs: 1
 --- !u!82 &1251578613
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3180,13 +3251,37 @@ MonoBehaviour:
     m_RotationOrder: 4
   OnTargetFound:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1251578609}
+        m_TargetAssemblyTypeName: RestaurarSatelite, Assembly-CSharp
+        m_MethodName: OnTargetEncontrado
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnTargetLost:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 143441717}
         m_TargetAssemblyTypeName: RotacionYSubtitulos, Assembly-CSharp
         m_MethodName: ReiniciarEstado
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 60849185}
+        m_TargetAssemblyTypeName: ControlSubtitulos, Assembly-CSharp
+        m_MethodName: DetenerSubtitulos
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3222,7 +3317,7 @@ MonoBehaviour:
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 0
-  mPreview: {fileID: 1251578610}
+  mPreview: {fileID: 1251578617}
 --- !u!4 &1251578616
 Transform:
   m_ObjectHideFlags: 0
@@ -3239,6 +3334,25 @@ Transform:
   - {fileID: 1390877469}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1251578617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1251578608}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1778676317, guid: 8a9a760f95896c34689febc965510927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mObserverBehaviour: {fileID: 1251578615}
+  mHiddenRoot: {fileID: 0}
+  mTargetName: fasat-delta-1
+  mDatasetName: 
+  mCastedBehaviour: {fileID: 1251578615}
+  mMeshFilter: {fileID: 0}
+  mMeshRenderer: {fileID: 0}
 --- !u!1 &1272818967
 GameObject:
   m_ObjectHideFlags: 0
@@ -3980,8 +4094,8 @@ GameObject:
   - component: {fileID: 2055609684}
   - component: {fileID: 2055609688}
   - component: {fileID: 2055609687}
-  - component: {fileID: 2055609689}
   - component: {fileID: 2055609690}
+  - component: {fileID: 2055609691}
   m_Layer: 0
   m_Name: Fasat-Bravo
   m_TagString: Untagged
@@ -4095,7 +4209,7 @@ MonoBehaviour:
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 0
-  mPreview: {fileID: 2055609689}
+  mPreview: {fileID: 2055609691}
 --- !u!4 &2055609686
 Transform:
   m_ObjectHideFlags: 0
@@ -4125,7 +4239,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   voz: {fileID: 2055609688}
+  reproducirAlEscanear: 0
   reiniciarAlReencontrar: 1
+  mostrarLogs: 1
 --- !u!82 &2055609688
 AudioSource:
   m_ObjectHideFlags: 0
@@ -4223,7 +4339,36 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &2055609689
+--- !u!114 &2055609690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2055609682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60c1a8b34a6fa7847aba17b442aa9690, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  modelo: {fileID: 838409985}
+  alRestaurar:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1807037448}
+        m_TargetAssemblyTypeName: RotacionYSubtitulos, Assembly-CSharp
+        m_MethodName: ReiniciarEstado
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  mostrarLogs: 1
+--- !u!114 &2055609691
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4242,19 +4387,6 @@ MonoBehaviour:
   mCastedBehaviour: {fileID: 2055609685}
   mMeshFilter: {fileID: 0}
   mMeshRenderer: {fileID: 0}
---- !u!114 &2055609690
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2055609682}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 60c1a8b34a6fa7847aba17b442aa9690, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  modelo: {fileID: 2055609682}
 --- !u!1 &2094833487
 GameObject:
   m_ObjectHideFlags: 0

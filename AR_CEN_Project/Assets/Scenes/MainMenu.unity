@@ -892,7 +892,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7ebaa7e991e480458b313dc40d2c444, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  factorDucking: 0.35
+  factorDucking: 0.552
   duracionTransicion: 0.4
 --- !u!82 &402892520
 AudioSource:
@@ -1039,7 +1039,7 @@ RectTransform:
   m_Father: {fileID: 1262439725}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1110,7 +1110,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0d1b80f32d40764d8708884dde72da2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  volumenPorDefecto: 1
 --- !u!4 &469226671
 Transform:
   m_ObjectHideFlags: 0
@@ -1735,19 +1734,7 @@ MonoBehaviour:
   m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: ControladorMusica, Assembly-CSharp
-        m_MethodName: SetVolumen
-        m_Mode: 4
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &807772232
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2199,19 +2186,7 @@ MonoBehaviour:
   m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 469226670}
-        m_TargetAssemblyTypeName: ControladorVoz, Assembly-CSharp
-        m_MethodName: SetVolumen
-        m_Mode: 4
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!1 &1041470437
 GameObject:
   m_ObjectHideFlags: 0
@@ -2280,8 +2255,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1867850965}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2334,13 +2309,14 @@ GameObject:
   - component: {fileID: 1116416548}
   - component: {fileID: 1116416550}
   - component: {fileID: 1116416549}
+  - component: {fileID: 1116416551}
   m_Layer: 5
   m_Name: PanelAjustes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1116416548
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2402,6 +2378,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1116416547}
   m_CullTransparentMesh: 1
+--- !u!114 &1116416551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1116416547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 628fe2612bc76b040a2d7895f24c8b4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sliderMusica: {fileID: 807772231}
+  toggleSilenciarMusica: {fileID: 0}
+  sliderVoz: {fileID: 1024504297}
 --- !u!1 &1127435919
 GameObject:
   m_ObjectHideFlags: 0
@@ -3361,8 +3352,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1041470438}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -4553,7 +4544,7 @@ RectTransform:
   m_Father: {fileID: 792752935}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}

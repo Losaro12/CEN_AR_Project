@@ -8,7 +8,7 @@ public class ControladorMusica : MonoBehaviour
 
     private AudioSource fuenteMusica;
 
-    [Header("Ducking (bajar música cuando habla la voz)")]
+    [Header("Ducking (bajar mÃºsica cuando habla la voz)")]
     [Range(0f, 1f)]
     [SerializeField] private float factorDucking = 0.35f; // 35% del volumen normal mientras habla
     [SerializeField] private float duracionTransicion = 0.4f; // segundos que tarda en bajar/subir
@@ -16,7 +16,7 @@ public class ControladorMusica : MonoBehaviour
     private const string PREF_VOLUMEN = "cen_volumen_musica";
     private const string PREF_SILENCIADA = "cen_musica_silenciada";
 
-    private float volumenBase = 0.5f; // el volumen "real" que el usuario configuró
+    private float volumenBase = 0.5f; // el volumen "real" que el usuario configurÃ³
     private bool agachada = false;
     private Coroutine corrutinaTransicion;
 
@@ -36,7 +36,7 @@ public class ControladorMusica : MonoBehaviour
         }
     }
 
-    /// <summary>Conectar al Slider de música, evento On Value Changed (Single).</summary>
+    /// <summary>Conectar al Slider de mÃºsica, evento On Value Changed (Single).</summary>
     public void SetVolumen(float valor)
     {
         volumenBase = valor;
@@ -44,7 +44,7 @@ public class ControladorMusica : MonoBehaviour
         GuardarPreferencias();
     }
 
-    /// <summary>Conectar al Toggle "Silenciar música", evento On Value Changed (Boolean).</summary>
+    /// <summary>Conectar al Toggle "Silenciar mÃºsica", evento On Value Changed (Boolean).</summary>
     public void SetMute(bool silenciar)
     {
         fuenteMusica.mute = silenciar;
@@ -53,11 +53,11 @@ public class ControladorMusica : MonoBehaviour
 
     /// <summary>
     /// Llamar con true cuando empieza a hablar una voz, y con false cuando termina.
-    /// Lo normal es llamarlo desde VozSatelite, no conectarlo a un botón de UI.
+    /// Lo normal es llamarlo desde VozSatelite, no conectarlo a un botÃ³n de UI.
     /// </summary>
     public void SetDucking(bool activo)
     {
-        if (agachada == activo) return; // ya está en ese estado, no repetir
+        if (agachada == activo) return; // ya estÃ¡ en ese estado, no repetir
         agachada = activo;
 
         if (corrutinaTransicion != null)
@@ -85,7 +85,8 @@ public class ControladorMusica : MonoBehaviour
     private void AplicarVolumenInmediato()
     {
         if (fuenteMusica == null) return;
-        
+        // Si justo estÃ¡ agachada por una voz, mantenla agachada pero recalculada
+        // sobre el nuevo volumenBase; si no, aplica el volumen normal.
         fuenteMusica.volume = volumenBase * (agachada ? factorDucking : 1f);
     }
 
