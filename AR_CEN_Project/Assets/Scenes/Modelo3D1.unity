@@ -849,7 +849,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 828.0469, y: -23.15625}
+  m_AnchoredPosition: {x: -1028, y: -593}
   m_SizeDelta: {x: 231.9062, y: 76.3126}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &152632470
@@ -1688,14 +1688,14 @@ MonoBehaviour:
   PreviewVisible: 1
   RuntimeOcclusion: 0
   RuntimeCollider: 0
-  mTrackableName: Charlie
+  mTrackableName: 'FASat-Charlie '
   mInitializedInEditor: 1
   mDataSetPath: 
-  mAspectRatio: 0.75
+  mAspectRatio: 1.3333333
   mImageTargetType: 3
-  mWidth: 0.2
-  mHeight: 0.15
-  mRuntimeTexture: {fileID: 2800000, guid: 54a15f1c4e55b1249a4fe456035e15f0, type: 3}
+  mWidth: 0.15
+  mHeight: 0.2
+  mRuntimeTexture: {fileID: 2800000, guid: def6dc96750dec24fa57007c151f66a0, type: 3}
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 0
@@ -1900,7 +1900,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mObserverBehaviour: {fileID: 589940004}
   mHiddenRoot: {fileID: 0}
-  mTargetName: Charlie
+  mTargetName: 'FASat-Charlie '
   mDatasetName: 
   mCastedBehaviour: {fileID: 589940004}
   mMeshFilter: {fileID: 0}
@@ -2895,8 +2895,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Pause
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
+  m_sharedMaterial: {fileID: 2147374, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2920,15 +2920,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 60
-  m_fontSizeBase: 60
+  m_fontSize: 40
+  m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 1024
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
@@ -3976,7 +3976,7 @@ RectTransform:
   m_GameObject: {fileID: 1998296697}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 2.2634, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1225883375}
@@ -3984,7 +3984,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 612, y: 438}
+  m_AnchoredPosition: {x: 933, y: 575}
   m_SizeDelta: {x: 495.8088, y: 78.3509}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1998296699
@@ -4063,8 +4063,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: fbe0fa044a129fc4ea1031e3c42feb86, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -4198,14 +4198,14 @@ MonoBehaviour:
   PreviewVisible: 1
   RuntimeOcclusion: 0
   RuntimeCollider: 0
-  mTrackableName: Fasat-bravo
+  mTrackableName: 'FASat-BRAVO '
   mInitializedInEditor: 1
   mDataSetPath: 
-  mAspectRatio: 1.3367347
+  mAspectRatio: 1.3333333
   mImageTargetType: 3
-  mWidth: 0.14961833
+  mWidth: 0.15
   mHeight: 0.2
-  mRuntimeTexture: {fileID: 2800000, guid: 2784b31387edcb94cb1a3d08e9723fa4, type: 3}
+  mRuntimeTexture: {fileID: 2800000, guid: c7612f0f07bc72948b996ce9c2a000d8, type: 3}
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 0
@@ -4382,7 +4382,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mObserverBehaviour: {fileID: 2055609685}
   mHiddenRoot: {fileID: 0}
-  mTargetName: Fasat-bravo
+  mTargetName: 'FASat-BRAVO '
   mDatasetName: 
   mCastedBehaviour: {fileID: 2055609685}
   mMeshFilter: {fileID: 0}
