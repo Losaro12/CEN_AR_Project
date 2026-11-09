@@ -6,7 +6,7 @@ public class GaleriaEscenaManager : MonoBehaviour
 {
     [Header("Paneles de UI")]
     public GameObject panelMenuGaleria; // Panel con los botones Bravo, Charlie, Delta
-    public GameObject panelVisor3D;     // Panel con el título y el botón Volver
+    public GameObject panelVisor3D;     // Panel con el tï¿½tulo y el botï¿½n Volver
 
     [Header("Modelos 3D")]
     [Tooltip("0 = Fasat-Bravo, 1 = Fasat-Charlie, 2 = Fasat-Delta")]
@@ -14,6 +14,9 @@ public class GaleriaEscenaManager : MonoBehaviour
 
     [Header("UI Texto")]
     public TextMeshProUGUI textoTituloSatelite;
+
+    [Header("DescripciÃ³n (mÃ¡quina de escribir)")]
+    public DescripcionGaleria descripcion;
 
     private int indiceActual = -1;
 
@@ -28,14 +31,14 @@ public class GaleriaEscenaManager : MonoBehaviour
 
         indiceActual = indice;
 
-        // Activar solo el satélite elegido
+        // Activar solo el satï¿½lite elegido
         for (int i = 0; i < modelosSatelites.Length; i++)
         {
             bool esElSeleccionado = (i == indice);
             modelosSatelites[i].SetActive(esElSeleccionado);
         }
 
-        // Actualizar título en pantalla
+        // Actualizar tï¿½tulo en pantalla
         if (textoTituloSatelite != null)
         {
             textoTituloSatelite.text = modelosSatelites[indice].name.Replace("_", " ");
@@ -43,6 +46,12 @@ public class GaleriaEscenaManager : MonoBehaviour
 
         panelMenuGaleria.SetActive(false);
         panelVisor3D.SetActive(true);
+
+         panelMenuGaleria.SetActive(false);
+        panelVisor3D.SetActive(true);
+
+        if (descripcion != null)
+            descripcion.MostrarDescripcion(indice);
     }
 
     public void MostrarMenuSeleccion()
@@ -58,6 +67,11 @@ public class GaleriaEscenaManager : MonoBehaviour
 
         if (panelMenuGaleria != null) panelMenuGaleria.SetActive(true);
         if (panelVisor3D != null) panelVisor3D.SetActive(false);
+        if (panelMenuGaleria != null) panelMenuGaleria.SetActive(true);
+        if (panelVisor3D != null) panelVisor3D.SetActive(false);
+
+        if (descripcion != null)
+            descripcion.OcultarDescripcion();
     }
 
     public void VolverAlEscenaMainMenu(string nombreEscenaMenu)
