@@ -1257,7 +1257,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b885f16ff5cc63e439bfc54efb930bcc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 475712366}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b885f16ff5cc63e439bfc54efb930bcc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 475712367}
   m_SourcePrefab: {fileID: 100100000, guid: b885f16ff5cc63e439bfc54efb930bcc, type: 3}
 --- !u!4 &436005284 stripped
 Transform:
@@ -1269,6 +1275,42 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b885f16ff5cc63e439bfc54efb930bcc, type: 3}
   m_PrefabInstance: {fileID: 436005283}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &475712366
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 475712365}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 218378c10234809418f1a858e120f271, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sensibilidadArrastre: 0.4
+  velocidadAutoRotacion: 15
+  controlSubtitulos: {fileID: 589940010}
+--- !u!65 &475712367
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 475712365}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.463987, y: 0.123348586, z: 0.2887546}
+  m_Center: {x: -0.19024941, y: -0.050194856, z: 0.12773968}
 --- !u!1 &567035426
 GameObject:
   m_ObjectHideFlags: 0
@@ -1486,7 +1528,7 @@ MonoBehaviour:
   OnTargetLost:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 475712366}
         m_TargetAssemblyTypeName: RotacionYSubtitulos, Assembly-CSharp
         m_MethodName: ReiniciarEstado
         m_Mode: 1
@@ -1710,7 +1752,7 @@ MonoBehaviour:
   alRestaurar:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 475712366}
         m_TargetAssemblyTypeName: RotacionYSubtitulos, Assembly-CSharp
         m_MethodName: ReiniciarEstado
         m_Mode: 1
