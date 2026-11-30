@@ -4,11 +4,8 @@ using Vuforia;
 
 /// <summary>
 /// Va en cada ImageTarget (Fasat-Bravo, Fasat-Charlie, etc.).
-/// Restaurar() oculta el satélite que está en pantalla (los que no se han escaneado
-/// no se tocan), detiene su voz y dispara el evento "Al Restaurar".
-/// El modelo reaparece cuando la tarjeta sale de vista y vuelve a quedar rastreada.
-/// Con "Mostrar Logs" activado, escribe en la Console qué estado ve Vuforia,
-/// para poder diagnosticar si algo no reaparece.
+/// Restaurar() devuelve el modelo 3D a su rotación inicial sin ocultarlo,
+/// detiene su voz y dispara el evento "Al Restaurar".
 /// </summary>
 public class RestaurarSatelite : MonoBehaviour
 {
@@ -24,14 +21,8 @@ public class RestaurarSatelite : MonoBehaviour
     private ObserverBehaviour observador;
     private VozSatelite voz;
 
-    private Vector3 posicionInicial;
     private Quaternion rotacionInicial;
-    private Vector3 escalaInicial;
-
     private bool configuracionOk;
-    private bool oculto;
-    private bool salioDeVista;
-    private Vuforia.Status ultimoEstado;
 
     private void Awake()
     {
@@ -41,33 +32,13 @@ public class RestaurarSatelite : MonoBehaviour
         if (modelo == null || modelo == gameObject)
         {
             Debug.LogError("RestaurarSatelite en '" + name + "': el campo Modelo debe ser el HIJO " +
-                           "con el modelo 3D, no el ImageTarget. Si no, se apagaría el rastreo de la tarjeta.", this);
+                           "con el modelo 3D, no el ImageTarget.", this);
             configuracionOk = false;
             return;
         }
 
         configuracionOk = true;
-        posicionInicial = modelo.transform.localPosition;
         rotacionInicial = modelo.transform.localRotation;
-        escalaInicial = modelo.transform.localScale;
-    }
-
-    private void Update()
-    {
-        if (!configuracionOk || !oculto || observador == null) return;
-
-        Vuforia.Status estado = observador.TargetStatus.Status;
-
-        if (estado != ultimoEstado)
-        {
-            ultimoEstado = estado;
-            Log("estado de rastreo = " + estado + (salioDeVista ? " (ya salió de vista)" : ""));
-        }
-
-        if (estado != Vuforia.Status.TRACKED)
-            salioDeVista = true;       // la tarjeta salió de vista (o quedó en extended/limited)
-        else if (salioDeVista)
-            Mostrar();                 // volvió a quedar bien rastreada: reaparece el modelo
     }
 
     /// <summary>Llamado por el botón Restaurar (a través de RestaurarManager).</summary>
@@ -75,10 +46,10 @@ public class RestaurarSatelite : MonoBehaviour
     {
         if (!configuracionOk) return;
 
-        // Si este satélite no está en pantalla, el botón no lo toca
-        if (!EstaVisible())
+        // Si el modelo o su ImageTarget no están activos/rastreados, no lo tocamos
+        if (!EstaActivoEnEscena())
         {
-            Log("Restaurar ignorado (este satélite no está en pantalla)");
+            Log("Restaurar ignorado (este satélite no está activo/rastreado)");
             return;
         }
 
@@ -87,59 +58,18 @@ public class RestaurarSatelite : MonoBehaviour
 
         alRestaurar.Invoke();
 
-        ReiniciarTransform();
-        modelo.SetActive(false);
+        modelo.transform.localRotation = rotacionInicial;
 
-        oculto = true;
-        salioDeVista = false;
-        ultimoEstado = observador != null ? observador.TargetStatus.Status : Vuforia.Status.NO_POSE;
-
-        Log("Restaurar -> modelo oculto. Estado actual = " + ultimoEstado +
-            ". Saca la tarjeta de cuadro y vuelve a mostrarla para que reaparezca.");
+        Log("Rotación restablecida a su valor inicial (el modelo sigue visible).");
     }
 
-    /// <summary>
-    /// Ya no hace falta conectarlo a "On Target Found", pero si está conectado
-    /// no estorba: muestra el modelo si estaba oculto por el botón.
-    /// </summary>
-    public void OnTargetEncontrado()
+    private bool EstaActivoEnEscena()
     {
-        if (configuracionOk && oculto)
-        {
-            Log("evento On Target Found -> mostrando modelo");
-            Mostrar();
-        }
-    }
-
-    private bool EstaVisible()
-    {
-        if (!modelo.activeSelf) return false;
+        if (!modelo.activeInHierarchy) return false;
         if (observador == null) return true;
 
         Vuforia.Status estado = observador.TargetStatus.Status;
         return estado == Vuforia.Status.TRACKED || estado == Vuforia.Status.EXTENDED_TRACKED;
-    }
-
-    private void Mostrar()
-    {
-        oculto = false;
-        salioDeVista = false;
-
-        ReiniciarTransform();
-        modelo.SetActive(true);
-
-        // Seguro extra: asegura que el modelo se vea y se pueda tocar
-        foreach (Renderer r in modelo.GetComponentsInChildren<Renderer>(true)) r.enabled = true;
-        foreach (Collider c in modelo.GetComponentsInChildren<Collider>(true)) c.enabled = true;
-
-        Log("modelo mostrado de nuevo");
-    }
-
-    private void ReiniciarTransform()
-    {
-        modelo.transform.localPosition = posicionInicial;
-        modelo.transform.localRotation = rotacionInicial;
-        modelo.transform.localScale = escalaInicial;
     }
 
     private void Log(string mensaje)
