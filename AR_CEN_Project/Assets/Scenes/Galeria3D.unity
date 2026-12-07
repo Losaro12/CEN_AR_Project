@@ -384,7 +384,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: b885f16ff5cc63e439bfc54efb930bcc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b885f16ff5cc63e439bfc54efb930bcc, type: 3}
       propertyPath: m_LocalPosition.y
@@ -831,9 +831,9 @@ RectTransform:
   - {fileID: 584985912}
   m_Father: {fileID: 2117582335}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.8546041, y: 0.7731842}
-  m_AnchorMax: {x: 0.8546041, y: 0.7731842}
-  m_AnchoredPosition: {x: 0, y: 1}
+  m_AnchorMin: {x: 0.81810427, y: 0.69500005}
+  m_AnchorMax: {x: 0.81810427, y: 0.69500005}
+  m_AnchoredPosition: {x: -9.935181, y: -5.299011}
   m_SizeDelta: {x: 520, y: 440.497}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &389663755
@@ -1563,7 +1563,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1be46c4c3a7f4564f8f23637de7e3aed, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1be46c4c3a7f4564f8f23637de7e3aed, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1980,7 +1980,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: cc74c0022f5b0d04ca8d3a961727d304, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: cc74c0022f5b0d04ca8d3a961727d304, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2018,6 +2018,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: cc74c0022f5b0d04ca8d3a961727d304, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7983602701d959945a50105254b205c7, type: 2}
     - target: {fileID: 919132149155446097, guid: cc74c0022f5b0d04ca8d3a961727d304, type: 3}
       propertyPath: m_Name
       value: SUCHAI-1_05
@@ -2608,7 +2612,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 99b2b33764848434084b736bb0b6ac75, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 99b2b33764848434084b736bb0b6ac75, type: 3}
       propertyPath: m_LocalPosition.y
